@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2g2slo60t0i7"]
+
+[ext_resource type="PackedScene" uid="uid://dlam46ss1iena" path="res://art/mob.glb" id="1_dy6sc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nokgg"]
+size = Vector3(1.65448, 1.10889, 2.04681)
+
+[node name="Mob" type="CharacterBody3D"]
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Character" parent="Pivot" instance=ExtResource("1_dy6sc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00857544, 0.0544434, -0.0127869)
+shape = SubResource("BoxShape3D_nokgg")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+aabb = AABB(-1.20277, -1, -1.94434, 2.40554, 2, 3.88868)

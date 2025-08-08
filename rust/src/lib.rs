@@ -1,4 +1,5 @@
 use godot::prelude::*;
+mod mob;
 mod player;
 
 struct SquashTheRust3d;
