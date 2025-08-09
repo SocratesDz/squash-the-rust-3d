@@ -1,0 +1,50 @@
+use godot::classes::{INode, Node, PathFollow3D, Timer};
+use godot::global::randf;
+use godot::prelude::*;
+
+use crate::mob::Mob;
+use crate::player::Player;
+
+#[derive(GodotClass)]
+#[class(init, base=Node)]
+pub struct Main {
+    base: Base<Node>,
+    #[export]
+    mob_scene: Option<Gd<PackedScene>>,
+    #[init(node = "MobTimer")]
+    mob_timer: OnReady<Gd<Timer>>,
+    #[init(node = "SpawnPath/SpawnLocation")]
+    mob_spawn_location: OnReady<Gd<PathFollow3D>>,
+    #[init(node = "Player")]
+    player: OnReady<Gd<Player>>,
+}
+
+impl Main {
+    fn on_mob_timer_timeout(&mut self) {
+        let mob_scene = &self
+            .mob_scene
+            .as_ref()
+            .expect("Mob Scene must be assigned!");
+        let mut mob = mob_scene.instantiate_as::<Mob>();
+
+        // Give the path a random offset
+        self.mob_spawn_location.set_progress_ratio(randf() as f32);
+
+        let player_position = self.player.get_position();
+        let mob_position = self.mob_spawn_location.get_position();
+        mob.bind_mut().initialize(mob_position, player_position);
+
+        // Spawn the mob by adding it to the Main scene.
+        self.base_mut().add_child(&mob);
+    }
+}
+
+#[godot_api]
+impl INode for Main {
+    fn ready(&mut self) {
+        self.mob_timer
+            .signals()
+            .timeout()
+            .connect_other(self, Self::on_mob_timer_timeout);
+    }
+}

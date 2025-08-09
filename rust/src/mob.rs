@@ -17,8 +17,12 @@ pub struct Mob {
     visibiliy_notifier: OnReady<Gd<VisibleOnScreenNotifier3D>>,
 }
 
+#[godot_api]
 impl Mob {
-    fn initialize(&mut self, start_position: Vector3, player_position: Vector3) {
+    #[signal]
+    fn squashed();
+
+    pub fn initialize(&mut self, start_position: Vector3, player_position: Vector3) {
         // Position mob placing it at start_position
         // and rotate it towards player_position.
         self.base_mut()
@@ -34,6 +38,10 @@ impl Mob {
         let rotated_velocity = self.base().get_velocity().rotated(Vector3::UP, rotation.y);
         self.base_mut().set_velocity(rotated_velocity);
     }
+
+    pub fn squash(&mut self) {
+        self.base_mut().queue_free();
+    }
 }
 
 #[godot_api]
@@ -47,7 +55,7 @@ impl ICharacterBody3D for Mob {
             });
     }
 
-    fn physics_process(&mut self, delta: f64) {
+    fn physics_process(&mut self, _delta: f64) {
         self.base_mut().move_and_slide();
     }
 }

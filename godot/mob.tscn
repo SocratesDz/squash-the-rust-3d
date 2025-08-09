@@ -5,7 +5,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_nokgg"]
 size = Vector3(1.65448, 1.10889, 2.04681)
 
-[node name="Mob" type="CharacterBody3D"]
+[node name="Mob" type="Mob" groups=["mob"]]
+collision_layer = 2
+collision_mask = 0
 
 [node name="Pivot" type="Node3D" parent="."]
 
