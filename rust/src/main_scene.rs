@@ -1,4 +1,4 @@
-use godot::classes::{INode, Node, PathFollow3D, Timer};
+use godot::classes::{ColorRect, INode, InputEvent, Node, PathFollow3D, Timer};
 use godot::global::randf;
 use godot::prelude::*;
 
@@ -20,6 +20,8 @@ pub struct Main {
     player: OnReady<Gd<Player>>,
     #[init(node = "%ScoreLabel")]
     score_label: OnReady<Gd<ScoreLabel>>,
+    #[init(node = "%Retry")]
+    retry_control: OnReady<Gd<ColorRect>>,
 }
 
 impl Main {
@@ -47,12 +49,15 @@ impl Main {
 
     fn on_player_hit(&mut self) {
         self.mob_timer.stop();
+        self.retry_control.show();
     }
 }
 
 #[godot_api]
 impl INode for Main {
     fn ready(&mut self) {
+        self.retry_control.hide();
+
         self.mob_timer
             .signals()
             .timeout()
@@ -62,5 +67,13 @@ impl INode for Main {
             .signals()
             .hit()
             .connect_other(self, Self::on_player_hit);
+    }
+
+    fn unhandled_input(&mut self, event: Gd<InputEvent>) {
+        if event.is_action_pressed("ui_accept") && self.retry_control.is_visible() {
+            if let Some(mut scene_tree) = self.base_mut().get_tree() {
+                scene_tree.reload_current_scene();
+            }
+        }
     }
 }

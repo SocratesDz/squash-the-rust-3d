@@ -1,4 +1,6 @@
-use godot::classes::{Area3D, CharacterBody3D, ICharacterBody3D, Input};
+use std::f32::consts::PI;
+
+use godot::classes::{AnimationPlayer, Area3D, CharacterBody3D, ICharacterBody3D, Input};
 use godot::prelude::*;
 
 use crate::mob::Mob;
@@ -22,6 +24,8 @@ pub struct Player {
     bounce_impulse: f32,
     #[init(node = "MobDetector")]
     mob_detector: OnReady<Gd<Area3D>>,
+    #[init(node = "AnimationPlayer")]
+    animation_player: OnReady<Gd<AnimationPlayer>>,
 }
 
 #[godot_api]
@@ -88,5 +92,20 @@ impl ICharacterBody3D for Player {
                 }
             }
         }
+
+        if direction != Vector3::ZERO {
+            self.animation_player.set_speed_scale(4.0);
+        } else {
+            self.animation_player.set_speed_scale(1.0);
+        }
+
+        let velocity_y = self.base().get_velocity().y;
+        let jump_impulse = self.jump_impulse;
+        let pivot_rotation = self.pivot.get_rotation();
+        self.pivot.set_rotation(Vector3 {
+            x: PI / 6.0 * velocity_y / jump_impulse,
+            y: pivot_rotation.y,
+            z: pivot_rotation.z,
+        });
     }
 }

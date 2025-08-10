@@ -15,6 +15,10 @@ run/main_scene="uid://b7soj6gbdtr6m"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="uid://b82as4fggsmxp"
 
+[autoload]
+
+MusicPlayer="*res://music_player.tscn"
+
 [display]
 
 window/size/viewport_width=720
