@@ -1,4 +1,5 @@
 use godot::prelude::*;
+mod score_label;
 mod main_scene;
 mod mob;
 mod player;

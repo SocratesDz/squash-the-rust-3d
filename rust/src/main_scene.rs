@@ -4,6 +4,7 @@ use godot::prelude::*;
 
 use crate::mob::Mob;
 use crate::player::Player;
+use crate::score_label::ScoreLabel;
 
 #[derive(GodotClass)]
 #[class(init, base=Node)]
@@ -17,6 +18,8 @@ pub struct Main {
     mob_spawn_location: OnReady<Gd<PathFollow3D>>,
     #[init(node = "Player")]
     player: OnReady<Gd<Player>>,
+    #[init(node = "%ScoreLabel")]
+    score_label: OnReady<Gd<ScoreLabel>>,
 }
 
 impl Main {
@@ -36,6 +39,10 @@ impl Main {
 
         // Spawn the mob by adding it to the Main scene.
         self.base_mut().add_child(&mob);
+
+        mob.signals()
+            .squashed()
+            .connect_other(&*self.score_label, ScoreLabel::on_mob_squashed);
     }
 
     fn on_player_hit(&mut self) {

@@ -1,4 +1,3 @@
-use godot::classes::class_macros::registry::signal;
 use godot::classes::{Area3D, CharacterBody3D, ICharacterBody3D, Input};
 use godot::prelude::*;
 

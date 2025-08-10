@@ -20,7 +20,7 @@ pub struct Mob {
 #[godot_api]
 impl Mob {
     #[signal]
-    fn squashed();
+    pub fn squashed();
 
     pub fn initialize(&mut self, start_position: Vector3, player_position: Vector3) {
         // Position mob placing it at start_position
@@ -40,6 +40,7 @@ impl Mob {
     }
 
     pub fn squash(&mut self) {
+        self.signals().squashed().emit();
         self.base_mut().queue_free();
     }
 }
