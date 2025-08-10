@@ -1,4 +1,5 @@
-use godot::classes::{CharacterBody3D, ICharacterBody3D, Input};
+use godot::classes::class_macros::registry::signal;
+use godot::classes::{Area3D, CharacterBody3D, ICharacterBody3D, Input};
 use godot::prelude::*;
 
 use crate::mob::Mob;
@@ -20,10 +21,30 @@ pub struct Player {
     jump_impulse: f32,
     #[init(val = 16.0)]
     bounce_impulse: f32,
+    #[init(node = "MobDetector")]
+    mob_detector: OnReady<Gd<Area3D>>,
+}
+
+#[godot_api]
+impl Player {
+    #[signal]
+    pub fn hit();
+
+    fn die(&mut self, _other: Gd<Node3D>) {
+        self.signals().hit().emit();
+        self.base_mut().queue_free();
+    }
 }
 
 #[godot_api]
 impl ICharacterBody3D for Player {
+    fn ready(&mut self) {
+        self.mob_detector
+            .signals()
+            .body_entered()
+            .connect_other(self, Self::die);
+    }
+
     fn physics_process(&mut self, delta: f64) {
         let mut direction = Vector3::ZERO;
         let input = Input::singleton();

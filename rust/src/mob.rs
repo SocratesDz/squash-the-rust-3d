@@ -11,7 +11,7 @@ pub struct Mob {
     #[export]
     #[init(val = 10.0)]
     min_speed: f32,
-    #[init(val = 10.0)]
+    #[init(val = 18.0)]
     max_speed: f32,
     #[init(node = "VisibleOnScreenNotifier3D")]
     visibiliy_notifier: OnReady<Gd<VisibleOnScreenNotifier3D>>,

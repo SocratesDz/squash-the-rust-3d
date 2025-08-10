@@ -37,6 +37,10 @@ impl Main {
         // Spawn the mob by adding it to the Main scene.
         self.base_mut().add_child(&mob);
     }
+
+    fn on_player_hit(&mut self) {
+        self.mob_timer.stop();
+    }
 }
 
 #[godot_api]
@@ -46,5 +50,10 @@ impl INode for Main {
             .signals()
             .timeout()
             .connect_other(self, Self::on_mob_timer_timeout);
+
+        self.player
+            .signals()
+            .hit()
+            .connect_other(self, Self::on_player_hit);
     }
 }
